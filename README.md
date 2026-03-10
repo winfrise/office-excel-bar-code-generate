@@ -1,5 +1,7 @@
 # Office Excel Bar Code Generate
 
+Office加载项，支持在Word、Excel中添加条形码
+
 ### 安装依赖
 
 ```npm install ```
