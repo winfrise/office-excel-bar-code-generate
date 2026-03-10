@@ -28,6 +28,19 @@ npm stop
 npm run dev-server
 ```
 
+清缓存
+
+```
+rm -rf dist .webpack build 
+```
+
+
+
+截图：
 
 ![浏览器](./screenshot/borwser.png)
 ![Excel](./screenshot/excel.png)
+
+
+
+
