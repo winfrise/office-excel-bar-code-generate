@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>条码大师</title>
+    <!-- 引入 Office.js -->
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <!-- 引入 JsBarcode 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    
+    <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+    <div id="envHint" style="background:#fff3cd; padding:10px; border-radius:4px; margin-bottom:15px; font-size:14px;">
+        💡 <strong>提示：</strong> 
+        <span id="envStatus">正在检测环境...</span>
+    </div>
+
+    <div class="container">
+        
+        <h2>📦 条码生成器</h2>
+        
+        <!-- 输入区 -->
+        <div class="form-group">
+            <label>输入内容:</label>
+            <input type="text" id="barcodeInput" placeholder="例如: 12345678" value="12345678" />
+        </div>
+
+        <div class="form-group">
+            <label>条码类型:</label>
+            <select id="barcodeFormat">
+                <option value="CODE128">CODE128 (通用)</option>
+                <option value="EAN13">EAN-13 (商品码)</option>
+                <option value="UPC">UPC</option>
+                <option value="CODE39">CODE39</option>
+            </select>
+        </div>
+
+        <!-- 预览区 (仅在浏览器或作为预览显示) -->
+        <div class="preview-area">
+            <p>预览:</p>
+            <!-- 使用 Canvas 生成，稍后转为图片 -->
+            <canvas id="barcodeCanvas"></canvas>
+        </div>
+
+        <!-- 操作按钮 -->
+        <button id="btnGenerate" class="primary-btn">生成并插入 Excel</button>
+        <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <script src="taskpane.js"></script>
+</body>
+</html>

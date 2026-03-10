@@ -1,0 +1,68 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 15px;
+    background-color: #f3f3f3;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* 关键：防止padding撑大宽度 */
+}
+
+.preview-area {
+    text-align: center;
+    margin: 20px 0;
+    min-height: 60px;
+    background: #fff;
+    border: 1px dashed #ddd;
+    padding: 10px;
+}
+
+/* 确保 Canvas 响应式 */
+#barcodeCanvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #217346; /* Excel Green */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.primary-btn:hover {
+    background-color: #1a5c38;
+}
+
+.status-msg {
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+    color: #666;
+}
