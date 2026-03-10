@@ -1,13 +1,15 @@
 (function () {
-
+    let isOfficeInitialized = false;
     Office.onReady((info) => {
         const envStatus = document.getElementById("envStatus");
         if (info.host === Office.HostType.Excel) {
             envStatus.innerHTML = "✅ 当前运行于 <strong>Excel 插件环境</strong>，所有功能可用！";
             envStatus.parentElement.style.background = "#d4edda";
+            isOfficeInitialized = true;
         } else {
             envStatus.innerHTML = "⚠️ 当前运行于 <strong>浏览器环境</strong>，仅支持预览，无法插入 Excel。";
             envStatus.parentElement.style.background = "#fff3cd";
+            isOfficeInitialized = false;
         }
     });
 
@@ -61,6 +63,11 @@
      * 功能 2: 生成并插入到 Excel (核心逻辑)
      */
     function generateAndInsertBarcode() {
+        if (!isOfficeInitialized) {
+            document.getElementById("statusMsg").innerText = "⚠️ Office 尚未初始化，请稍后再试";
+            return;
+        }
+
         const text = document.getElementById("barcodeInput").value.trim();
         const format = document.getElementById("barcodeFormat").value;
         const statusDiv = document.getElementById("statusMsg");
@@ -73,37 +80,35 @@
 
         statusDiv.innerText = "⏳ 正在生成...";
 
-        // 1. 重新绘制以确保是最新数据
         try {
             JsBarcode(canvas, text, {
                 format: format,
                 lineColor: "#000",
                 width: 2,
-                height: 60, // Excel 中稍微高一点更清晰
+                height: 60,
                 displayValue: true,
                 fontSize: 16,
                 margin: 10,
-                background: "#ffffff" // 显式设置背景白底
+                background: "#ffffff"  // ← 强制白底
             });
         } catch (e) {
             statusDiv.innerText = "❌ 生成失败: " + e.message;
             return;
         }
 
-        // 2. 将 Canvas 转换为 Base64 图片 (PNG 格式)
-        // toDataURL 返回格式: "data:image/png;base64,iVBORw0KGgo..."
+        // ✅ 关键修复：去掉 data:image/png;base64, 前缀
         const imageDataUrl = canvas.toDataURL("image/png");
+        const base64Image = imageDataUrl.replace(/^data:image\/\w+;base64,/, "");
 
-        // 3. 调用 Office.js API 插入图片
-        // 注意：这会将图片插入到当前选中的单元格区域
+        // ✅ 插入到 Excel
         Office.context.document.setSelectedDataAsync(
-            imageDataUrl, 
+            base64Image,  // ← 只传纯 base64 字符串
             {
                 coercionType: Office.CoercionType.Image,
                 imageLeft: 0,
                 imageTop: 0,
-                imageWidth: 200, // 插入后的宽度 (像素)
-                imageHeight: 80  // 插入后的高度 (像素)
+                imageWidth: 200,
+                imageHeight: 70
             },
             function (result) {
                 if (result.status === Office.AsyncResultStatus.Succeeded) {
@@ -114,7 +119,6 @@
                     statusDiv.innerText = "❌ 插入失败: " + result.error.message;
                     statusDiv.style.color = "red";
                     
-                    // 常见错误处理提示
                     if (result.error.message.includes("selection")) {
                         statusDiv.innerText += " (请先在 Excel 中选中一个单元格)";
                     }
